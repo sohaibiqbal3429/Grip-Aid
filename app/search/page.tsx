@@ -19,7 +19,7 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
   return (
     <>
       <PageBanner
-        title="Search GripAid content"
+        title="Search GripAid"
         copy="Look through roadside services, breakdown advice, towing information, and support content."
         image={imageLibrary.tireTools}
       />
@@ -37,20 +37,18 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
               <>
                 <h2>Search results for "{query}"</h2>
                 {results.length ? (
-                  <div className="row g-4">
+                  <div className="card-grid card-grid--2">
                     {results.map((result) => (
-                      <div className="col-md-6" key={`${result.href}-${result.title}`}>
-                        <article className="gripaid-card gripaid-faq-card">
-                          <span className="gripaid-search__type">{result.type}</span>
-                          <h3>{result.title}</h3>
-                          <p>{result.description}</p>
-                          <Link href={result.href}>Open result</Link>
-                        </article>
-                      </div>
+                      <article className="gripaid-card gripaid-feature-card" key={`${result.href}-${result.title}`}>
+                        <span className="gripaid-eyebrow">{result.type}</span>
+                        <h3>{result.title}</h3>
+                        <p>{result.description}</p>
+                        <Link href={result.href}>Open result</Link>
+                      </article>
                     ))}
                   </div>
                 ) : (
-                  <p>No roadside pages or articles matched that search. Try terms like towing, jump start, puncture service, or lockout.</p>
+                  <p>No roadside pages or articles matched that search. Try terms like towing, jump start, puncture, or lockout.</p>
                 )}
               </>
             ) : (

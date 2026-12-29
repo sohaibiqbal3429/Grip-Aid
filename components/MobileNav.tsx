@@ -3,6 +3,8 @@
 import type { ReactNode } from "react";
 import { useState } from "react";
 
+import { supportPhoneHref } from "@/lib/roadside-content";
+
 type MobileNavItem = {
   label: string;
   href?: string;
@@ -16,14 +18,10 @@ type MobileNavProps = {
 };
 
 function MobileNavList({ items, onNavigate }: { items: MobileNavItem[]; onNavigate: () => void }) {
-  const [openItems, setOpenItems] = useState<Record<string, boolean>>({});
-
   return (
     <ul className="mobile-nav__list">
       {items.map((item, index) => {
         const itemKey = `${item.label}-${index}`;
-        const hasChildren = Boolean(item.children?.length);
-        const isOpen = openItems[itemKey];
 
         return (
           <li className="mobile-nav__item" key={itemKey}>
@@ -35,19 +33,7 @@ function MobileNavList({ items, onNavigate }: { items: MobileNavItem[]; onNaviga
               ) : (
                 <span className="mobile-nav__link">{item.label}</span>
               )}
-              {hasChildren ? (
-                <button
-                  aria-expanded={isOpen}
-                  aria-label={`${isOpen ? "Collapse" : "Expand"} ${item.label}`}
-                  className="mobile-nav__submenu-toggle"
-                  type="button"
-                  onClick={() => setOpenItems((current) => ({ ...current, [itemKey]: !isOpen }))}
-                >
-                  {isOpen ? "-" : "+"}
-                </button>
-              ) : null}
             </div>
-            {hasChildren && isOpen ? <MobileNavList items={item.children ?? []} onNavigate={onNavigate} /> : null}
           </li>
         );
       })}
@@ -62,18 +48,25 @@ export default function MobileNav({ items, logo, menuLabel = "Menu" }: MobileNav
     <nav className="mobile-nav" aria-label="Mobile navigation">
       <div className="mobile-nav__bar">
         {logo ? <div className="mobile-nav__logo">{logo}</div> : null}
-        <button
-          aria-controls="mobile-nav-panel"
-          aria-expanded={isOpen}
-          className="mobile-nav__toggle"
-          type="button"
-          onClick={() => setIsOpen((current) => !current)}
-        >
-          <span className="mobile-nav__toggle-icon" aria-hidden="true">
-            |||
-          </span>
-          <span>{menuLabel}</span>
-        </button>
+        <div className="mobile-nav__actions">
+          <a className="mobile-nav__call" href={supportPhoneHref} aria-label="Call GripAid now">
+            <i className="fa-solid fa-phone" aria-hidden="true" />
+          </a>
+          <button
+            aria-controls="mobile-nav-panel"
+            aria-expanded={isOpen}
+            className="mobile-nav__toggle"
+            type="button"
+            onClick={() => setIsOpen((current) => !current)}
+          >
+            <span className="mobile-nav__toggle-icon" aria-hidden="true">
+              <span />
+              <span />
+              <span />
+            </span>
+            <span>{isOpen ? "Close" : menuLabel}</span>
+          </button>
+        </div>
       </div>
       {isOpen ? (
         <div className="mobile-nav__panel" id="mobile-nav-panel">

@@ -8,18 +8,18 @@ import ContactFormAlt from "@/components/forms/ContactFormAlt";
 import {
   blogArticles,
   companyPromises,
+  coverageAreas,
   coverageLine,
   coverageScenarios,
   faqs,
+  heroBadges,
   imageLibrary,
   navItems,
-  processHighlights,
   processSteps,
   serviceChecklist,
   services,
   siteName,
   siteTagline,
-  stats,
   supportEmail,
   supportEmailHref,
   supportHours,
@@ -32,8 +32,11 @@ import {
 
 function Logo() {
   return (
-    <Link className="gripaid-logo" href="/">
-      <img src="/gripaid-logo.png" alt={siteName} />
+    <Link className="gripaid-logo" href="/" aria-label={siteName}>
+      <img src="/gripaid-mark.svg" alt="" />
+      <span className="gripaid-logo__word">
+        GRIP<span>AID</span>
+      </span>
     </Link>
   );
 }
@@ -58,48 +61,41 @@ function SectionHeading({
   );
 }
 
+function MobileCtaBar() {
+  return (
+    <div className="mobile-cta" role="region" aria-label="Emergency actions">
+      <a className="gripaid-btn gripaid-btn--solid" href={supportPhoneHref}>
+        Call now
+      </a>
+      <Link className="gripaid-btn gripaid-btn--outline" href="/contact">
+        Request help
+      </Link>
+    </div>
+  );
+}
+
 export function SiteChrome({ children }: { children: ReactNode }) {
   const mobileNavItems = navItems.map((item) => ({ label: item.label, href: item.href }));
 
   return (
     <>
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
       <header className="gripaid-header">
-        <div className="gripaid-topbar">
-          <div className="container">
-            <div className="gripaid-topbar__inner">
-              <div className="gripaid-topbar__items gripaid-topbar__items--contact">
-                <a href={supportPhoneHref}>
-                  <i className="fa-regular fa-phone" aria-hidden="true" />
-                  {supportPhoneDisplay}
-                </a>
-                <span className="gripaid-topbar__divider" aria-hidden="true" />
-                <a href={supportEmailHref}>
-                  <i className="fa-regular fa-envelope" aria-hidden="true" />
-                  {supportEmail}
-                </a>
-              </div>
-              <div className="gripaid-topbar__items gripaid-topbar__items--dispatch">
-                <span>
-                  <i className="fa-regular fa-shield-check" aria-hidden="true" />
-                  <strong>24/7</strong> Emergency Dispatch. Serving drivers <strong>nationwide.</strong>
-                </span>
-              </div>
-            </div>
-          </div>
-        </div>
         <div className="gripaid-navbar">
           <div className="container">
             <div className="gripaid-navbar__inner">
               <Logo />
               <HeaderNav />
               <div className="gripaid-navbar__actions">
-                <Link className="gripaid-btn gripaid-btn--solid gripaid-btn--header" href="/contact">
-                  <span className="gripaid-btn__icon" aria-hidden="true">
-                    <i className="fa-solid fa-phone" />
-                  </span>
-                  <span>Request Assistance</span>
-                  <i className="fa-regular fa-arrow-right" aria-hidden="true" />
-                </Link>
+                <a className="header-phone" href={supportPhoneHref}>
+                  <i className="fa-solid fa-phone" aria-hidden="true" />
+                  {supportPhoneDisplay}
+                </a>
+                <a className="gripaid-btn gripaid-btn--solid gripaid-btn--header" href={supportPhoneHref}>
+                  Call now
+                </a>
               </div>
             </div>
           </div>
@@ -110,147 +106,169 @@ export function SiteChrome({ children }: { children: ReactNode }) {
           </div>
         </div>
       </header>
-      <main>{children}</main>
+      <main id="main">{children}</main>
       <NewsletterSection />
       <footer className="gripaid-footer">
         <div className="container">
-          <div className="row g-4">
-            <div className="col-lg-4">
-              <div className="gripaid-footer__card">
-                <Logo />
-                <p>
-                  {siteTagline} No need to go anywhere. GripAid sends roadside help directly to the
-                  customer.
-                </p>
-                <div className="gripaid-footer__social">
-                  <a href={supportPhoneHref} aria-label="Call GripAid">
-                    <i className="fa-solid fa-phone" aria-hidden="true" />
-                  </a>
-                  <a href={supportEmailHref} aria-label="Email GripAid">
-                    <i className="fa-solid fa-envelope" aria-hidden="true" />
-                  </a>
-                  <Link href="/contact" aria-label="Contact GripAid">
-                    <i className="fa-solid fa-location-arrow" aria-hidden="true" />
-                  </Link>
-                </div>
+          <div className="footer-grid">
+            <div>
+              <Logo />
+              <p style={{ marginTop: "1rem" }}>
+                {siteTagline} Stay where you are. GripAid sends a technician directly to your location.
+              </p>
+              <div className="gripaid-footer__social">
+                <a href={supportPhoneHref} aria-label="Call GripAid">
+                  <i className="fa-solid fa-phone" aria-hidden="true" />
+                </a>
+                <a href={supportEmailHref} aria-label="Email GripAid">
+                  <i className="fa-solid fa-envelope" aria-hidden="true" />
+                </a>
+                <Link href="/contact" aria-label="Request help">
+                  <i className="fa-solid fa-location-arrow" aria-hidden="true" />
+                </Link>
               </div>
             </div>
-            <div className="col-sm-6 col-lg-4">
-              <div className="gripaid-footer__card">
-                <h3>Roadside Services</h3>
-                <ul className="gripaid-footer__list">
-                  {services.map((service) => (
-                    <li key={service.id}>
-                      <Link href={`/services/details#${service.id}`}>{service.title}</Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+            <div>
+              <h3>Services</h3>
+              <ul className="gripaid-footer__list">
+                {services.map((service) => (
+                  <li key={service.id}>
+                    <Link href={`/services/details#${service.id}`}>{service.title}</Link>
+                  </li>
+                ))}
+              </ul>
             </div>
-            <div className="col-sm-6 col-lg-4">
-              <div className="gripaid-footer__card">
-                <h3>Contact And Coverage</h3>
-                <ul className="gripaid-footer__contact">
-                  <li>
-                    <i className="fa-solid fa-phone-volume" aria-hidden="true" />
-                    <a href={supportPhoneHref}>{supportPhoneDisplay}</a>
+            <div>
+              <h3>Coverage</h3>
+              <ul className="gripaid-footer__list">
+                {coverageScenarios.map((item) => (
+                  <li key={item.title}>
+                    <Link href="/projects">{item.title}</Link>
                   </li>
-                  <li>
-                    <i className="fa-solid fa-envelope" aria-hidden="true" />
-                    <a href={supportEmailHref}>{supportEmail}</a>
-                  </li>
-                  <li>
-                    <i className="fa-solid fa-location-dot" aria-hidden="true" />
-                    <span>{coverageLine}</span>
-                  </li>
-                  <li>
-                    <i className="fa-solid fa-clock" aria-hidden="true" />
-                    <span>{supportHours}</span>
-                  </li>
-                </ul>
-              </div>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h3>Contact</h3>
+              <ul className="gripaid-footer__contact">
+                <li>
+                  <i className="fa-solid fa-phone-volume" aria-hidden="true" />
+                  <a href={supportPhoneHref}>{supportPhoneDisplay}</a>
+                </li>
+                <li>
+                  <i className="fa-solid fa-envelope" aria-hidden="true" />
+                  <a href={supportEmailHref}>{supportEmail}</a>
+                </li>
+                <li>
+                  <i className="fa-solid fa-location-dot" aria-hidden="true" />
+                  <span>{coverageLine}</span>
+                </li>
+                <li>
+                  <i className="fa-solid fa-clock" aria-hidden="true" />
+                  <span>{supportHours}</span>
+                </li>
+              </ul>
             </div>
           </div>
           <div className="gripaid-footer__bottom">
-            <p>{siteName} delivers mobile roadside assistance, towing, lockout help, jump starts, and puncture service.</p>
+            <p>© {new Date().getFullYear()} {siteName}. Mobile roadside help that comes to you.</p>
             <div className="gripaid-footer__bottom-links">
               <Link href="/about">About</Link>
               <Link href="/services">Services</Link>
               <Link href="/projects">Coverage</Link>
               <Link href="/contact">Contact</Link>
+              <Link href="/privacy">Privacy</Link>
+              <Link href="/terms">Terms</Link>
             </div>
           </div>
         </div>
       </footer>
       <BackToTop />
+      <MobileCtaBar />
     </>
   );
 }
 
 export function HeroSection() {
-  const heroServices = [
-    { title: "Towing", icon: "fa-solid fa-truck-pickup" },
-    { title: "Jump Start", icon: "fa-solid fa-car-battery" },
-    { title: "Puncture Service", icon: "fa-solid fa-screwdriver-wrench" },
-    { title: "24/7 Support", icon: "fa-solid fa-headset" },
-  ];
-
   return (
     <section className="gripaid-hero" style={{ backgroundImage: `url(${imageLibrary.heroPrimary})` }}>
       <div className="gripaid-hero__overlay" />
       <div className="container">
-        <div className="row align-items-center g-5 gripaid-hero__main">
-          <div className="col-xl-7 col-lg-6">
-            <div className="gripaid-hero__content">
-              <span className="gripaid-eyebrow">24/7 Mobile Roadside Assistance</span>
-              <h1>Stranded? We&apos;re Already On The Way.</h1>
-              <p>
-                No need to panic. Our expert technicians are dispatched instantly to your location,
-                providing fast, reliable emergency vehicle support and getting you back on the road safely.
-              </p>
-              <div className="gripaid-actions">
-                <Link className="gripaid-btn gripaid-btn--solid" href="/contact">
-                  Request Help Now
-                </Link>
-                <a className="gripaid-btn gripaid-btn--outline" href={supportPhoneHref}>
-                  Call Emergency Line
-                </a>
-              </div>
+        <div className="gripaid-hero__layout">
+          <div className="gripaid-hero__content">
+            <span className="gripaid-eyebrow">24/7 mobile roadside assistance</span>
+            <h1>Stranded? We come to you.</h1>
+            <p className="gripaid-hero__lead">
+              Fast, clear, professional mobile roadside help. Stay where you are — a certified
+              technician is dispatched to your location.
+            </p>
+            <div className="gripaid-actions">
+              <Link className="gripaid-btn gripaid-btn--solid" href="/contact">
+                Request help
+              </Link>
+              <a className="gripaid-btn gripaid-btn--outline" href={supportPhoneHref}>
+                Call now
+              </a>
             </div>
           </div>
-          <div className="col-xl-5 col-lg-6">
-            <div className="gripaid-dispatch-panel" aria-label="Emergency dispatch status">
-              <div className="gripaid-dispatch-panel__summary">
-                <div className="gripaid-dispatch-panel__status">
-                  <span>Emergency Dispatch</span>
-                  <strong>
-                    <i className="fa-solid fa-circle" aria-hidden="true" />
-                    Available Now
-                  </strong>
-                </div>
-                <div className="gripaid-dispatch-panel__time">
-                  <strong>30-Min</strong>
-                  <span>Response Time</span>
-                </div>
+          <aside className="hero-status" aria-label="Dispatch status">
+            <div className="hero-status__top">
+              <div>
+                <span>Emergency dispatch</span>
+                <strong>Available now</strong>
               </div>
-              <div className="gripaid-dispatch-panel__services">
-                {heroServices.map((service) => (
-                  <div className="gripaid-dispatch-service" key={service.title}>
-                    <i className={service.icon} aria-hidden="true" />
-                    <span>{service.title}</span>
-                  </div>
-                ))}
-              </div>
+              <span className="hero-status__live">
+                <i className="fa-solid fa-circle" aria-hidden="true" />
+                Live
+              </span>
             </div>
-          </div>
+            <p>Typical response goal in covered areas is about 30 minutes.</p>
+            <ul className="hero-status__steps">
+              <li>
+                <i className="fa-solid fa-location-crosshairs" aria-hidden="true" />
+                Share your location
+              </li>
+              <li>
+                <i className="fa-solid fa-truck-pickup" aria-hidden="true" />
+                Technician dispatched
+              </li>
+              <li>
+                <i className="fa-solid fa-shield-check" aria-hidden="true" />
+                Help is on the way
+              </li>
+            </ul>
+          </aside>
         </div>
-        <div className="gripaid-hero__trustbar" aria-label="Service promises">
-          {stats.map((stat) => (
-            <div key={stat.label}>
-              <i className={stat.icon} aria-hidden="true" />
-              <span>{stat.label}</span>
-            </div>
+        <div className="hero-badges" aria-label="Service promises">
+          {heroBadges.map((badge) => (
+            <span key={badge.label}>
+              <i className={badge.icon} aria-hidden="true" />
+              {badge.label}
+            </span>
           ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function RequestHelpSection() {
+  return (
+    <section className="request-strip" id="request-help">
+      <div className="container">
+        <div className="request-panel">
+          <div>
+            <span className="gripaid-eyebrow">Request help</span>
+            <h2>Tell us where you are. We handle the rest.</h2>
+            <p>
+              Share your location and the vehicle issue. If you need help immediately, call{" "}
+              <a className="gripaid-link-btn" href={supportPhoneHref}>
+                {supportPhoneDisplay}
+              </a>
+              .
+            </p>
+          </div>
+          <ContactFormAlt />
         </div>
       </div>
     </section>
@@ -281,41 +299,32 @@ export function PageBanner({
 }
 
 export function ServicesGrid({ introOnly }: { introOnly?: boolean }) {
-  const serviceItems = introOnly ? services.slice(0, 3) : services;
+  const serviceItems = introOnly ? services : services;
 
   return (
-    <section className="gripaid-section">
+    <section className="gripaid-section" id="services">
       <div className="container">
         <SectionHeading
-          eyebrow="Our Services"
-          title="Professional roadside help delivered where the driver is stranded"
-          copy="Every service on this Platform reinforces the same message: we dispatch help directly to the customer instead of asking the customer to reach a shop."
+          eyebrow="Services"
+          title="Roadside help for the moments that stop a trip"
+          copy="Every service is mobile. A technician comes to the vehicle with the tools to get you moving or tow you safely."
           center
         />
-        <div className="row g-4">
+        <div className="card-grid card-grid--3">
           {serviceItems.map((service) => (
-            <div className="col-md-6 col-xl-4" key={service.id}>
-              <article className="gripaid-card gripaid-service-card" id={service.id}>
-                <img src={service.image} alt={service.title} />
-                <div className="gripaid-service-card__body">
-                  <div className="gripaid-icon-circle">
-                    <i className={service.icon} aria-hidden="true" />
-                  </div>
-                  <h3>{service.title}</h3>
-                  <p>{service.short}</p>
-                  <Link href={`/services/details#${service.id}`}>View service details</Link>
+            <article className="gripaid-card gripaid-service-card" id={service.id} key={service.id}>
+              <img src={service.image} alt={`${service.title} roadside service`} />
+              <div className="gripaid-service-card__body">
+                <div className="gripaid-icon-circle">
+                  <i className={service.icon} aria-hidden="true" />
                 </div>
-              </article>
-            </div>
+                <h3>{service.title}</h3>
+                <p>{service.short}</p>
+                <Link href={`/contact?service=${service.id}`}>Request this service</Link>
+              </div>
+            </article>
           ))}
         </div>
-        {introOnly ? (
-          <div className="gripaid-section__cta">
-            <Link className="gripaid-btn gripaid-btn--dark" href="/services">
-              Explore All Services
-            </Link>
-          </div>
-        ) : null}
       </div>
     </section>
   );
@@ -325,17 +334,15 @@ export function AboutPreview() {
   return (
     <section className="gripaid-section gripaid-section--alt">
       <div className="container">
-        <div className="row align-items-center g-5">
-          <div className="col-lg-6">
-            <div className="gripaid-image-stack">
-              <img src={imageLibrary.aboutTeam} alt="Roadside assistance van and technician ready for mobile service" />
-            </div>
+        <div className="split">
+          <div className="gripaid-image-stack">
+            <img src={imageLibrary.aboutTeam} alt="GripAid roadside technicians beside a service van" />
           </div>
-          <div className="col-lg-6">
+          <div>
             <SectionHeading
               eyebrow="About GripAid"
-              title="We are a mobile roadside assistance company, not a repair shop drivers travel to"
-              copy="GripAid is built around rapid mobile support. Drivers call us, share their location, and a technician comes directly to them with roadside tools, practical experience, and clear next steps."
+              title="A mobile response team, not a garage you have to reach"
+              copy="Drivers call, share a location, and a technician comes to the vehicle with practical tools, clear communication, and a calm next step."
             />
             <div className="gripaid-check-list">
               {companyPromises.map((item) => (
@@ -347,10 +354,10 @@ export function AboutPreview() {
             </div>
             <div className="gripaid-actions">
               <Link className="gripaid-btn gripaid-btn--solid" href="/about">
-                Learn More
+                Learn more
               </Link>
               <a className="gripaid-link-btn" href={supportPhoneHref}>
-                Speak With Dispatch
+                Speak with dispatch
               </a>
             </div>
           </div>
@@ -365,22 +372,20 @@ export function TrustGrid() {
     <section className="gripaid-section">
       <div className="container">
         <SectionHeading
-          eyebrow="Why Choose Us"
-          title="A roadside assistance Platform should feel urgent, clear, and trustworthy"
-          copy="These service principles help visitors understand the difference between a mobile response company and a garage-based business."
+          eyebrow="Why choose us"
+          title="Calm, clear help when the road suddenly stops"
+          copy="GripAid is built for stressed drivers: fast dispatch, certified technicians, and one simple promise — we come to you."
           center
         />
-        <div className="row g-4">
+        <div className="card-grid card-grid--3">
           {trustPoints.map((item) => (
-            <div className="col-md-6 col-xl-4" key={item.title}>
-              <article className="gripaid-card gripaid-feature-card">
-                <div className="gripaid-icon-circle">
-                  <i className={item.icon} aria-hidden="true" />
-                </div>
-                <h3>{item.title}</h3>
-                <p>{item.copy}</p>
-              </article>
-            </div>
+            <article className="gripaid-card gripaid-feature-card" key={item.title}>
+              <div className="gripaid-icon-circle">
+                <i className={item.icon} aria-hidden="true" />
+              </div>
+              <h3>{item.title}</h3>
+              <p>{item.copy}</p>
+            </article>
           ))}
         </div>
       </div>
@@ -390,53 +395,23 @@ export function TrustGrid() {
 
 export function ProcessSection() {
   return (
-    <section className="gripaid-section gripaid-section--dark gripaid-process-showcase">
+    <section className="gripaid-section gripaid-section--dark" id="how-it-works">
       <div className="container">
-        <div className="gripaid-process-panel">
-          <div className="gripaid-process-heading">
-            <p className="gripaid-process-heading__eyebrow">Simple, Luxury Assistance.</p>
-            <h2>
-              How It <span>Works</span>
-            </h2>
-            <div className="gripaid-process-heading__rule" aria-hidden="true" />
-          </div>
-
-          <div className="gripaid-process-timeline">
-            {processSteps.map((step, index) => (
-              <article className="gripaid-process-card" key={step.title}>
-                <div className="gripaid-process-card__icon-wrap">
-                  <div className="gripaid-process-card__icon">
-                    <i className={step.icon} aria-hidden="true" />
-                  </div>
-                  {index < processSteps.length - 1 ? (
-                    <span className="gripaid-process-card__connector" aria-hidden="true">
-                      <i className="fa-solid fa-chevron-right" aria-hidden="true" />
-                    </span>
-                  ) : null}
-                  <span className="gripaid-process-card__number">0{index + 1}</span>
-                </div>
-                <div className="gripaid-process-card__content">
-                  <span>Step</span>
-                  <h3>{step.title}</h3>
-                  <div className="gripaid-process-card__rule" aria-hidden="true" />
-                  <p>{step.copy}</p>
-                </div>
-              </article>
-            ))}
-          </div>
-
-          <div className="gripaid-process-highlights">
-            {processHighlights.map((item) => (
-              <article className="gripaid-process-highlight" key={item.title}>
-                <i className={item.icon} aria-hidden="true" />
-                <div>
-                  <h3>{item.title}</h3>
-                  <p>{item.copy}</p>
-                  <span aria-hidden="true" />
-                </div>
-              </article>
-            ))}
-          </div>
+        <SectionHeading
+          eyebrow="How it works"
+          title="Four calm steps from stranded to moving"
+          copy="No garage visit. Call or request help, share your location, and a technician is dispatched to you."
+          center
+        />
+        <div className="process-grid">
+          {processSteps.map((step, index) => (
+            <article className="process-card" key={step.title}>
+              <span className="process-card__num">0{index + 1}</span>
+              <i className={step.icon} aria-hidden="true" />
+              <h3>{step.title}</h3>
+              <p>{step.copy}</p>
+            </article>
+          ))}
         </div>
       </div>
     </section>
@@ -445,25 +420,35 @@ export function ProcessSection() {
 
 export function CoverageSection() {
   return (
-    <section className="gripaid-section">
+    <section className="gripaid-section" id="coverage">
       <div className="container">
         <SectionHeading
-          eyebrow="Coverage And Callouts"
-          title="The roadside situations this Platform now speaks to directly"
-          copy="Each scenario is supported by real roadside-assistance imagery and copy that fits the business model of mobile emergency support."
+          eyebrow="Coverage"
+          title="Help for commutes, highways, neighborhoods, and after dark"
+          copy="Wherever the vehicle stops, dispatch starts with your location and sends mobile roadside support."
           center
         />
-        <div className="row g-4">
+        <div className="coverage-band">
+          <div>
+            <span className="gripaid-eyebrow">Service area</span>
+            <h3 style={{ margin: "0.55rem 0 0.7rem", fontSize: "1.7rem" }}>Nationwide mobile coverage</h3>
+            <p>{coverageLine}</p>
+          </div>
+          <div className="coverage-pills">
+            {coverageAreas.map((area) => (
+              <span key={area}>{area}</span>
+            ))}
+          </div>
+        </div>
+        <div className="card-grid card-grid--3">
           {coverageScenarios.map((item) => (
-            <div className="col-md-6 col-xl-4" key={item.title}>
-              <article className="gripaid-card gripaid-coverage-card">
-                <img src={item.image} alt={item.title} />
-                <div className="gripaid-coverage-card__body">
-                  <h3>{item.title}</h3>
-                  <p>{item.copy}</p>
-                </div>
-              </article>
-            </div>
+            <article className="gripaid-card gripaid-coverage-card" key={item.title}>
+              <img src={item.image} alt={`${item.title} roadside scenario`} />
+              <div className="gripaid-coverage-card__body">
+                <h3>{item.title}</h3>
+                <p>{item.copy}</p>
+              </div>
+            </article>
           ))}
         </div>
       </div>
@@ -473,23 +458,26 @@ export function CoverageSection() {
 
 export function TestimonialsSection() {
   return (
-    <section className="gripaid-section gripaid-section--alt">
+    <section className="gripaid-section gripaid-section--alt" id="reviews">
       <div className="container">
         <SectionHeading
-          eyebrow="Customer Confidence"
-          title="Roadside support should reduce panic, not add to it"
-          copy="The best testimonials for this kind of business focus on speed, clarity, and the fact that help came directly to the vehicle."
+          eyebrow="Reviews"
+          title="Drivers remember speed, clarity, and help that arrived"
+          copy="The difference is simple: they stayed with the vehicle, and GripAid came to them."
           center
         />
-        <div className="row g-4">
+        <div className="card-grid card-grid--3">
           {testimonials.map((item) => (
-            <div className="col-md-6 col-xl-4" key={item.name}>
-              <article className="gripaid-card gripaid-testimonial-card">
-                <p>&ldquo;{item.quote}&rdquo;</p>
-                <strong>{item.name}</strong>
-                <span>{item.role}</span>
-              </article>
-            </div>
+            <article className="gripaid-card gripaid-testimonial-card" key={item.name}>
+              <div className="rating" aria-label={`${item.rating} out of 5 stars`}>
+                {Array.from({ length: item.rating }).map((_, index) => (
+                  <i className="fa-solid fa-star" key={index} aria-hidden="true" />
+                ))}
+              </div>
+              <p>&ldquo;{item.quote}&rdquo;</p>
+              <strong>{item.name}</strong>
+              <span>{item.role}</span>
+            </article>
           ))}
         </div>
       </div>
@@ -499,22 +487,20 @@ export function TestimonialsSection() {
 
 export function FaqSection() {
   return (
-    <section className="gripaid-section">
+    <section className="gripaid-section" id="faq">
       <div className="container">
         <SectionHeading
           eyebrow="FAQ"
-          title="Common roadside assistance questions answered clearly"
-          copy="This section is written for real drivers who need quick answers before they request help."
+          title="Quick answers before you request help"
+          copy="Clear information reduces panic. If you are already stranded, call now and we will take it from there."
           center
         />
-        <div className="row g-4">
-          {faqs.map((item) => (
-            <div className="col-lg-6" key={item.question}>
-              <article className="gripaid-card gripaid-faq-card">
-                <h3>{item.question}</h3>
-                <p>{item.answer}</p>
-              </article>
-            </div>
+        <div className="faq-list">
+          {faqs.map((item, index) => (
+            <details className="faq-item" key={item.question} open={index === 0}>
+              <summary>{item.question}</summary>
+              <p>{item.answer}</p>
+            </details>
           ))}
         </div>
       </div>
@@ -523,8 +509,8 @@ export function FaqSection() {
 }
 
 export function EmergencyCta({
-  title = "Need immediate roadside assistance?",
-  copy = "Help is one phone call away. Wherever you are, our mobile roadside team comes directly to you.",
+  title = "Don't wait on the side of the road.",
+  copy = "Help is one call away. Wherever you are, GripAid comes directly to you.",
 }: {
   title?: string;
   copy?: string;
@@ -534,16 +520,16 @@ export function EmergencyCta({
       <div className="container">
         <div className="gripaid-emergency-cta">
           <div>
-            <span className="gripaid-eyebrow">Emergency Support</span>
+            <span className="gripaid-eyebrow">Emergency support</span>
             <h2>{title}</h2>
             <p>{copy}</p>
           </div>
           <div className="gripaid-actions">
             <a className="gripaid-btn gripaid-btn--solid" href={supportPhoneHref}>
-              Call Now
+              Call now
             </a>
             <Link className="gripaid-btn gripaid-btn--outline-dark" href="/contact">
-              Request Assistance
+              Request help
             </Link>
           </div>
         </div>
@@ -557,27 +543,25 @@ export function BlogGrid() {
     <section className="gripaid-section">
       <div className="container">
         <SectionHeading
-          eyebrow="Roadside Tips"
-          title="Helpful content for breakdown safety and roadside decisions"
-          copy="Every article now supports the roadside assistance brand instead of automotive workshop content."
+          eyebrow="Roadside tips"
+          title="Practical advice for breakdowns and safer waiting"
+          copy="These guides help you stay visible, share the right details, and decide when towing is the safer next step."
           center
         />
-        <div className="row g-4">
+        <div className="card-grid card-grid--2">
           {blogArticles.map((article) => (
-            <div className="col-md-6 col-xl-3" key={article.title}>
-              <article className="gripaid-card gripaid-blog-card">
-                <img src={article.image} alt={article.title} />
-                <div className="gripaid-blog-card__body">
-                  <div className="gripaid-blog-card__meta">
-                    <span>{article.category}</span>
-                    <span>{article.readTime}</span>
-                  </div>
-                  <h3>{article.title}</h3>
-                  <p>{article.excerpt}</p>
-                  <Link href="/blog/details">Read article</Link>
+            <article className="gripaid-card gripaid-blog-card" key={article.title}>
+              <img src={article.image} alt={article.title} />
+              <div className="gripaid-blog-card__body">
+                <div className="gripaid-blog-card__meta">
+                  <span>{article.category}</span>
+                  <span>{article.readTime}</span>
                 </div>
-              </article>
-            </div>
+                <h3>{article.title}</h3>
+                <p>{article.excerpt}</p>
+                <Link href="/blog/details">Read article</Link>
+              </div>
+            </article>
           ))}
         </div>
       </div>
@@ -590,22 +574,20 @@ export function TeamGrid() {
     <section className="gripaid-section">
       <div className="container">
         <SectionHeading
-          eyebrow="Response Team"
-          title="The roles that keep roadside help moving"
-          copy="This page is reframed around mobile response roles instead of repair-shop staff bios."
+          eyebrow="Response team"
+          title="The people who keep roadside help moving"
+          copy="Dispatch, technicians, towing operators, and support all work around one outcome: getting you safe and moving again."
           center
         />
-        <div className="row g-4">
+        <div className="card-grid card-grid--2">
           {teamRoles.map((role) => (
-            <div className="col-md-6 col-xl-3" key={role.title}>
-              <article className="gripaid-card gripaid-team-card">
-                <div className="gripaid-icon-circle">
-                  <i className={role.icon} aria-hidden="true" />
-                </div>
-                <h3>{role.title}</h3>
-                <p>{role.copy}</p>
-              </article>
-            </div>
+            <article className="gripaid-card gripaid-team-card" key={role.title}>
+              <div className="gripaid-icon-circle">
+                <i className={role.icon} aria-hidden="true" />
+              </div>
+              <h3>{role.title}</h3>
+              <p>{role.copy}</p>
+            </article>
           ))}
         </div>
       </div>
@@ -617,12 +599,12 @@ export function ContactSection() {
   return (
     <section className="gripaid-section gripaid-section--alt">
       <div className="container">
-        <div className="row g-5 align-items-start">
-          <div className="col-lg-5">
+        <div className="split">
+          <div>
             <SectionHeading
-              eyebrow="Request Assistance"
+              eyebrow="Request assistance"
               title="Tell us where you are and what happened"
-              copy="Use the contact form for roadside requests, dispatch questions, or coverage inquiries. The message on every page stays consistent: we come to you."
+              copy="Use this form for roadside requests, dispatch questions, or coverage checks. For immediate help, calling is fastest."
             />
             <div className="gripaid-contact-panel">
               <div className="gripaid-contact-panel__item">
@@ -642,7 +624,7 @@ export function ContactSection() {
               <div className="gripaid-contact-panel__item">
                 <i className="fa-solid fa-location-dot" aria-hidden="true" />
                 <div>
-                  <strong>Coverage message</strong>
+                  <strong>Coverage</strong>
                   <span>{coverageLine}</span>
                 </div>
               </div>
@@ -659,15 +641,13 @@ export function ContactSection() {
               </div>
             </div>
           </div>
-          <div className="col-lg-7">
-            <div className="gripaid-card gripaid-form-card">
-              <div className="gripaid-form-card__header">
-                <span className="gripaid-eyebrow">Dispatch Form</span>
-                <h2>Request mobile roadside assistance</h2>
-                <p>Share your details and we will review the request as quickly as possible.</p>
-              </div>
-              <ContactFormAlt />
+          <div className="gripaid-card gripaid-form-card">
+            <div className="gripaid-form-card__header">
+              <span className="gripaid-eyebrow">Dispatch form</span>
+              <h2>Request mobile roadside assistance</h2>
+              <p>Share your details and dispatch will review the request as quickly as possible.</p>
             </div>
+            <ContactFormAlt />
           </div>
         </div>
       </div>
@@ -681,14 +661,14 @@ export function NewsletterSection() {
       <div className="container">
         <div className="gripaid-newsletter__inner">
           <div>
-            <span className="gripaid-eyebrow">Stay Prepared</span>
-            <h2>Get roadside safety tips and service updates</h2>
-            <p>Subscribe for practical breakdown advice, seasonal driving tips, and service reminders.</p>
+            <span className="gripaid-eyebrow">Stay prepared</span>
+            <h2>Roadside safety tips, without the noise</h2>
+            <p>Occasional breakdown advice and seasonal driving reminders.</p>
           </div>
           <div className="te-subscribe-form-widget">
             <form>
               <div className="gripaid-newsletter__form">
-                <input type="email" placeholder="Enter your email address" aria-label="Email address" />
+                <input type="email" placeholder="Email address" aria-label="Email address" />
                 <button className="gripaid-btn gripaid-btn--solid" type="submit">
                   Subscribe
                 </button>
@@ -705,10 +685,10 @@ export function HomePageContent() {
   return (
     <>
       <HeroSection />
-      <ServicesGrid introOnly />
-      <AboutPreview />
-      <TrustGrid />
+      <RequestHelpSection />
+      <ServicesGrid />
       <ProcessSection />
+      <TrustGrid />
       <CoverageSection />
       <TestimonialsSection />
       <FaqSection />
@@ -721,15 +701,15 @@ export function HomeTwoPageContent() {
   return (
     <>
       <PageBanner
-        title="Wherever your car stops, our roadside help keeps moving"
-        copy="This alternate home page stays focused on urgent assistance, rapid dispatch, and mobile support at the customer location."
+        title="Wherever your car stops, roadside help keeps moving"
+        copy="Urgent assistance, rapid dispatch, and mobile support at your location."
         image={imageLibrary.heroSecondary}
       />
       <ServicesGrid />
       <ProcessSection />
       <EmergencyCta
         title="Fast roadside help whenever you need it"
-        copy="From dead batteries to towing calls, GripAid is built for urgent mobile support instead of shop-based appointments."
+        copy="From dead batteries to towing calls, GripAid is built for urgent mobile support."
       />
       <TestimonialsSection />
     </>
@@ -740,8 +720,9 @@ export function AboutPageContent() {
   return (
     <>
       <PageBanner
-        title="About our mobile roadside assistance company"
-        copy="GripAid helps drivers wherever they are by sending experienced technicians directly to the vehicle."
+        title="We come to you when you need help most"
+        copy="GripAid is a mobile roadside assistance company built around speed, safety, and customer confidence."
+        image={imageLibrary.aboutTeam}
       />
       <AboutPreview />
       <TrustGrid />
@@ -755,8 +736,8 @@ export function ServicesPageContent() {
   return (
     <>
       <PageBanner
-        title="Roadside assistance services delivered at your location"
-        copy="Every service below is designed around one idea: we send help to the customer instead of asking the customer to find us."
+        title="Roadside services delivered at your location"
+        copy="Flat tire, jump start, puncture, lockout, towing, and minor repairs — all dispatched to the vehicle."
         image={imageLibrary.flatTire}
       />
       <ServicesGrid />
@@ -771,24 +752,22 @@ export function ServiceDetailsPageContent() {
   return (
     <>
       <PageBanner
-        title="On-site breakdown help, roadside troubleshooting, and safe towing"
-        copy="This page expands on how mobile service works when a vehicle needs attention immediately and the driver cannot make it to a repair shop."
+        title="On-site breakdown help, troubleshooting, and safe towing"
+        copy="When a vehicle needs attention immediately, mobile response matters more than finding a shop."
         image={imageLibrary.roadsideRepair}
       />
       <section className="gripaid-section">
         <div className="container">
-          <div className="row g-5 align-items-center">
-            <div className="col-lg-6">
-              <img
-                className="gripaid-rounded-image"
-                src={imageLibrary.roadsideRepair}
-                alt="Roadside technician performing a minor repair on site"
-              />
-            </div>
-            <div className="col-lg-6">
+          <div className="split">
+            <img
+              className="gripaid-rounded-image"
+              src={imageLibrary.roadsideRepair}
+              alt="Roadside technician performing a minor repair on site"
+            />
+            <div>
               <SectionHeading
-                eyebrow="Service Details"
-                title="When drivers need help now, mobile response matters"
+                eyebrow="Service details"
+                title="When drivers need help now, we come to the vehicle"
                 copy="GripAid handles the immediate problems that leave drivers stranded, then guides the next step clearly if towing is required."
               />
               <div className="gripaid-detail-list">
@@ -813,13 +792,13 @@ export function ProjectsPageContent() {
   return (
     <>
       <PageBanner
-        title="Coverage areas and real roadside assistance scenarios"
-        copy="This route now showcases the kinds of breakdown situations and dispatch environments a mobile assistance company handles every day."
+        title="Coverage for the roadside situations drivers actually face"
+        copy="Commutes, highways, neighborhoods, family travel, fleets, and after-hours emergencies."
         image={imageLibrary.aboutTeam}
       />
       <CoverageSection />
       <TrustGrid />
-      <EmergencyCta title="Wherever you are, we will be there" />
+      <EmergencyCta title="Wherever you are, help can come to you" />
     </>
   );
 }
@@ -828,22 +807,22 @@ export function ProjectDetailsPageContent() {
   return (
     <>
       <PageBanner
-        title="Emergency towing and vehicle recovery support"
+        title="Emergency towing and vehicle recovery"
         copy="When on-site repair is not the safest answer, GripAid coordinates towing quickly and carefully."
-        image={imageLibrary.heroPrimary}
+        image={imageLibrary.towing}
       />
       <section className="gripaid-section">
         <div className="container">
-          <div className="row g-5 align-items-center">
-            <div className="col-lg-6">
+          <div className="split">
+            <div>
               <SectionHeading
-                eyebrow="Towing Details"
+                eyebrow="Towing details"
                 title="Safe transport to the location that makes the most sense"
-                copy="Emergency towing is part of the roadside assistance promise. If the vehicle cannot be repaired at the roadside, we help move it to the best next destination."
+                copy="If the vehicle cannot be repaired roadside, we help move it to the best next destination."
               />
               <div className="gripaid-check-list">
                 {[
-                  "Home when the driver wants the vehicle back in a familiar place",
+                  "Home, when you want the vehicle back in a familiar place",
                   "A nearby repair shop for immediate mechanical work",
                   "A preferred garage for an ongoing repair relationship",
                   "A dealership when model-specific service is the best fit",
@@ -855,13 +834,11 @@ export function ProjectDetailsPageContent() {
                 ))}
               </div>
             </div>
-            <div className="col-lg-6">
-              <img
-                className="gripaid-rounded-image"
-                src={imageLibrary.heroPrimary}
-                alt="Tow truck providing emergency roadside towing support"
-              />
-            </div>
+            <img
+              className="gripaid-rounded-image"
+              src={imageLibrary.towing}
+              alt="Roadside van recovering a vehicle on a highway"
+            />
           </div>
         </div>
       </section>
@@ -876,11 +853,11 @@ export function BlogPageContent() {
     <>
       <PageBanner
         title="Roadside safety tips and breakdown advice"
-        copy="The blog content now supports drivers who may need urgent roadside assistance instead of workshop maintenance articles."
+        copy="Stay visible, share the right details, and get mobile help sent to your location."
         image={imageLibrary.driverCall}
       />
       <BlogGrid />
-      <EmergencyCta title="Reading about a breakdown is useful. Calling for help is faster." />
+      <EmergencyCta title="If the car is already stranded, skip the article and request help now" />
     </>
   );
 }
@@ -890,46 +867,44 @@ export function BlogDetailsPageContent() {
     <>
       <PageBanner
         title="What to do when your car breaks down"
-        copy="A practical guide for staying safe, sharing the right details, and getting mobile roadside help sent to your exact location."
-        image={imageLibrary.heroSecondary}
+        copy="A practical guide for staying safe, sharing the right details, and getting mobile roadside help."
+        image={imageLibrary.driverCall}
       />
       <section className="gripaid-section">
         <div className="container">
           <div className="gripaid-article">
             <img
               className="gripaid-rounded-image"
-              src={imageLibrary.heroSecondary}
-              alt="Driver calling for roadside assistance beside a disabled vehicle"
+              src={imageLibrary.heroPrimary}
+              alt="Roadside technician assisting a stranded driver"
             />
             <div className="gripaid-article__content">
               <h2>1. Move to safety if you can do it without adding risk</h2>
               <p>
-                If the vehicle still rolls and the road conditions allow it, move to a safer place
-                away from traffic. Turn on hazard lights immediately and stay visible.
+                If the vehicle still rolls and road conditions allow it, move to a safer place away
+                from traffic. Turn on hazard lights immediately and stay visible.
               </p>
               <h2>2. Share clear details with roadside dispatch</h2>
               <p>
-                Tell the dispatcher your location, the vehicle problem, whether you are blocking
-                traffic, and if the issue sounds like a tire, battery, puncture, lockout, or mechanical
+                Tell dispatch your location, the vehicle problem, whether you are blocking traffic,
+                and if the issue sounds like a tire, battery, puncture, lockout, or mechanical
                 breakdown.
               </p>
               <h2>3. Stay calm while help comes to you</h2>
               <p>
-                This is the core difference the Platform now communicates. You do not need to find a
-                garage first. The right next step is to request mobile support and wait for the
-                technician to arrive.
+                You do not need to find a garage first. Request mobile support and wait for the
+                technician if it is safe to remain with the vehicle.
               </p>
               <h2>4. Accept towing when roadside repair is not the safest option</h2>
               <p>
                 Some issues can be fixed quickly on site. Others should be transported instead of
-                driven. A good roadside assistance company explains that transition clearly and keeps
-                the process moving.
+                driven. A good roadside company explains that transition clearly.
               </p>
             </div>
           </div>
         </div>
       </section>
-      <EmergencyCta title="If your car is already stranded, skip the article and request help now" />
+      <EmergencyCta title="If your car is already stranded, request help now" />
     </>
   );
 }
@@ -939,7 +914,7 @@ export function TeamPageContent() {
     <>
       <PageBanner
         title="Roadside response specialists who keep help moving"
-        copy="This route now explains the support roles behind a mobile roadside business instead of workshop staff profiles."
+        copy="Dispatch, technicians, towing operators, and customer support work as one response team."
         image={imageLibrary.aboutTeam}
       />
       <TeamGrid />
@@ -954,29 +929,24 @@ export function TeamDetailsPageContent() {
     <>
       <PageBanner
         title="Driver support FAQ and service expectations"
-        copy="Use this page as a deeper support resource for the questions drivers ask before or during a roadside call."
+        copy="Answers to the questions drivers ask before or during a roadside call."
         image={imageLibrary.tireTools}
       />
       <FaqSection />
       <section className="gripaid-section gripaid-section--alt">
         <div className="container">
           <SectionHeading
-            eyebrow="Support Checklist"
-            title="What helps us dispatch the right roadside service faster"
-            copy="The clearer the information, the faster we can match the driver with the right mobile support."
+            eyebrow="Support checklist"
+            title="What helps us dispatch the right service faster"
+            copy="The clearer the information, the faster we can match you with the right mobile support."
             center
           />
-          <div className="row g-4">
+          <div className="card-grid card-grid--3">
             {serviceChecklist.map((item) => (
-              <div className="col-md-6 col-xl-4" key={item}>
-                <article className="gripaid-card gripaid-faq-card">
-                  <h3>{item}</h3>
-                  <p>
-                    This detail helps dispatch understand the situation and reduce delays while help
-                    is on the way.
-                  </p>
-                </article>
-              </div>
+              <article className="gripaid-card gripaid-feature-card" key={item}>
+                <h3>{item}</h3>
+                <p>This detail helps dispatch understand the situation and reduce delays while help is on the way.</p>
+              </article>
             ))}
           </div>
         </div>
@@ -990,12 +960,42 @@ export function ContactPageContent() {
   return (
     <>
       <PageBanner
-        title="Request roadside assistance or send a dispatch message"
-        copy="Contact GripAid for mobile roadside support, towing questions, service coverage, or urgent assistance requests."
+        title="Request roadside assistance"
+        copy="Call now or send a dispatch message with your location and the vehicle issue."
         image={imageLibrary.driverCall}
       />
       <ContactSection />
       <EmergencyCta title="Help is just one phone call away" />
+    </>
+  );
+}
+
+export function LegalPageContent({
+  title,
+  copy,
+  sections,
+}: {
+  title: string;
+  copy: string;
+  sections: Array<{ heading: string; body: string }>;
+}) {
+  return (
+    <>
+      <PageBanner title={title} copy={copy} image={imageLibrary.brandedVan} />
+      <section className="gripaid-section">
+        <div className="container">
+          <div className="gripaid-article">
+            <div className="gripaid-article__content">
+              {sections.map((section) => (
+                <div key={section.heading}>
+                  <h2>{section.heading}</h2>
+                  <p>{section.body}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
     </>
   );
 }
@@ -1005,7 +1005,7 @@ export function NotFoundPageContent() {
     <>
       <PageBanner
         title="Page not found"
-        copy="The page you requested is unavailable, but roadside help is still easy to reach from the links below."
+        copy="The page you requested is unavailable, but roadside help is still easy to reach."
         image={imageLibrary.heroSecondary}
       />
       <section className="gripaid-section">
@@ -1013,13 +1013,13 @@ export function NotFoundPageContent() {
           <div className="gripaid-not-found">
             <strong>404</strong>
             <h2>The page you were looking for is not here.</h2>
-            <p>Use the main navigation, browse the roadside services, or contact GripAid directly for urgent help.</p>
-            <div className="gripaid-actions">
+            <p>Use the main navigation, browse roadside services, or contact GripAid directly for urgent help.</p>
+            <div className="gripaid-actions" style={{ justifyContent: "center" }}>
               <Link className="gripaid-btn gripaid-btn--solid" href="/">
-                Back To Home
+                Back to home
               </Link>
               <Link className="gripaid-btn gripaid-btn--outline-dark" href="/contact">
-                Contact Dispatch
+                Request help
               </Link>
             </div>
           </div>
