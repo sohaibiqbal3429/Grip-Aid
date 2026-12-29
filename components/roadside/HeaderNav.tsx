@@ -11,13 +11,17 @@ export default function HeaderNav() {
   return (
     <nav className="gripaid-nav" aria-label="Primary navigation">
       {navItems.map((item) => {
-        const isActive = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
-        const isServices = item.href === "/services";
+        const pathOnly = item.href.split("#")[0] || "/";
+        const isHashLink = item.href.includes("#");
+        const isActive = isHashLink
+          ? false
+          : pathOnly === "/"
+            ? pathname === "/"
+            : pathname.startsWith(pathOnly);
 
         return (
           <Link className={isActive ? "is-active" : undefined} key={item.href} href={item.href}>
-            <span>{item.label}</span>
-            {isServices ? <i className="fa-regular fa-chevron-down" aria-hidden="true" /> : null}
+            {item.label}
           </Link>
         );
       })}

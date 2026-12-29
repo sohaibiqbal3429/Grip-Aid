@@ -1,31 +1,26 @@
 export const siteName = "GripAid Roadside Assistance";
-export const siteTagline = "Fast mobile roadside assistance that comes directly to you.";
+export const siteTagline = "We come to you. Fast, clear, professional mobile roadside help.";
 export const supportPhoneDisplay = "(307) 555-0133";
 export const supportPhoneHref = "tel:+13075550133";
 export const supportEmail = "help@gripaidroadside.com";
 export const supportEmailHref = "mailto:help@gripaidroadside.com";
 export const supportHours = "24/7 emergency dispatch";
-export const coverageLine = "Serving drivers on city streets, neighborhood roads, and nearby highways.";
+export const coverageLine = "Nationwide coverage for city streets, neighborhoods, and highways.";
 
 export const imageLibrary = {
-  heroPrimary:
-    "https://images.pexels.com/photos/17429097/pexels-photo-17429097.jpeg?cs=srgb&dl=pexels-jonathan-reynaga-861774-17429097.jpg&fm=jpg",
-  heroSecondary:
-    "https://images.pexels.com/photos/4173093/pexels-photo-4173093.jpeg?cs=srgb&dl=pexels-gustavo-fring-4173093.jpg&fm=jpg",
-  aboutTeam:
-    "https://images.pexels.com/photos/13821194/pexels-photo-13821194.jpeg?cs=srgb&dl=pexels-reneterp-13821194.jpg&fm=jpg",
-  flatTire:
-    "https://images.pexels.com/photos/17429096/pexels-photo-17429096.jpeg?cs=srgb&dl=pexels-jonathan-reynaga-861774-17429096.jpg&fm=jpg",
-  jumpStart:
-    "https://images.pexels.com/photos/6907042/pexels-photo-6907042.jpeg?cs=srgb&dl=pexels-sinileunen-6907042.jpg&fm=jpg",
-  punctureService:
-    "https://images.pexels.com/photos/9518248/pexels-photo-9518248.jpeg?cs=srgb&dl=pexels-ron-lach-9518248.jpg&fm=jpg",
-  driverCall:
-    "https://images.pexels.com/photos/4173086/pexels-photo-4173086.jpeg?cs=srgb&dl=pexels-gustavo-fring-4173086.jpg&fm=jpg",
-  roadsideRepair:
-    "https://images.pexels.com/photos/17429094/pexels-photo-17429094.jpeg?cs=srgb&dl=pexels-jonathan-reynaga-861774-17429094.jpg&fm=jpg",
-  tireTools:
-    "https://images.pexels.com/photos/9518248/pexels-photo-9518248.jpeg?cs=srgb&dl=pexels-ron-lach-9518248.jpg&fm=jpg",
+  heroPrimary: "/images/brand/hero-roadside.jpg",
+  heroSecondary: "/images/brand/family-travel.jpg",
+  aboutTeam: "/images/brand/about-team.jpg",
+  brandedVan: "/images/brand/branded-van.jpg",
+  flatTire: "/images/brand/service-flat-tire.jpg",
+  jumpStart: "/images/brand/service-jump-start.jpg",
+  punctureService: "/images/brand/service-puncture.jpg",
+  lockout: "/images/brand/service-lockout.jpg",
+  towing: "/images/brand/service-towing.jpg",
+  driverCall: "/images/brand/driver-call.jpg",
+  roadsideRepair: "/images/brand/service-repairs.jpg",
+  tireTools: "/images/brand/service-puncture.jpg",
+  fleetNight: "/images/brand/fleet-night.jpg",
 } as const;
 
 export type NavItem = {
@@ -34,12 +29,11 @@ export type NavItem = {
 };
 
 export const navItems: NavItem[] = [
-  { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
   { label: "Services", href: "/services" },
+  { label: "How it works", href: "/#how-it-works" },
   { label: "Coverage", href: "/projects" },
-  { label: "Blog", href: "/blog" },
-  { label: "Response Team", href: "/team" },
+  { label: "Reviews", href: "/#reviews" },
+  { label: "FAQ", href: "/#faq" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -54,13 +48,13 @@ export const publicRoutes: PublicRoute[] = [
     path: "/",
     title: "24/7 Roadside Assistance | GripAid",
     description:
-      "GripAid provides fast mobile roadside assistance, towing, jump starts, flat tire help, lockout service, and puncture service directly at your location.",
+      "GripAid comes to you with fast mobile roadside assistance, towing, jump starts, flat tire help, lockout service, and puncture service.",
   },
   {
     path: "/home-2",
     title: "Emergency Mobile Roadside Help | GripAid",
     description:
-      "Request urgent roadside assistance from GripAid and get mobile help dispatched to your location without visiting a repair shop.",
+      "Request urgent roadside assistance from GripAid and get mobile help dispatched to your location.",
   },
   {
     path: "/about",
@@ -128,6 +122,16 @@ export const publicRoutes: PublicRoute[] = [
     description:
       "Search GripAid service pages, roadside safety articles, and support content for the help you need.",
   },
+  {
+    path: "/privacy",
+    title: "Privacy Policy | GripAid",
+    description: "How GripAid handles contact details and roadside assistance requests.",
+  },
+  {
+    path: "/terms",
+    title: "Terms Of Service | GripAid",
+    description: "Terms for using the GripAid website and requesting roadside assistance.",
+  },
 ];
 
 export function getRoute(path: string) {
@@ -161,26 +165,26 @@ export type ServiceItem = {
 export const services: ServiceItem[] = [
   {
     id: "flat-tire-assistance",
-    title: "Flat Tire Assistance",
-    short: "A technician comes to your vehicle, installs your spare when available, and helps you get moving again.",
+    title: "Flat Tire",
+    short: "A technician comes to your vehicle, fits your spare when available, and helps you get moving again.",
     detail:
       "From parking lots to highway shoulders, we dispatch mobile tire assistance directly to your location. We inspect the wheel, replace the damaged tire with your spare if available, and confirm your vehicle is safe to continue.",
     image: imageLibrary.flatTire,
-    icon: "fa-solid fa-car-side",
+    icon: "fa-solid fa-life-ring",
   },
   {
     id: "battery-jump-start",
-    title: "Battery Jump Start",
-    short: "Dead battery service with fast dispatch so you can restart your vehicle without waiting for a shop.",
+    title: "Jump Start",
+    short: "Dead battery? We arrive with the right equipment so you can restart without waiting for a shop.",
     detail:
-      "When your battery dies unexpectedly, our roadside technician arrives with the right equipment to jump-start the vehicle, check for common causes, and help you get back on the road quickly.",
+      "When your battery dies unexpectedly, a roadside technician arrives with professional jump equipment, checks for common causes, and helps you get back on the road quickly.",
     image: imageLibrary.jumpStart,
     icon: "fa-solid fa-car-battery",
   },
   {
     id: "puncture-service",
-    title: "Puncture Service",
-    short: "Mobile help for punctures, tire damage, spare installation, and safe next-step guidance.",
+    title: "Puncture",
+    short: "Mobile help for punctures, tire damage, spare installation, and a clear next step.",
     detail:
       "There is no need to leave your car or walk for help. We send puncture support to your location, inspect the damage, install your spare when available, and help you continue safely.",
     image: imageLibrary.punctureService,
@@ -188,26 +192,26 @@ export const services: ServiceItem[] = [
   },
   {
     id: "vehicle-lockout",
-    title: "Vehicle Lockout",
-    short: "Locked your keys inside the vehicle? We help you regain access carefully and quickly.",
+    title: "Lockout",
+    short: "Keys locked inside? We help you regain access carefully and quickly.",
     detail:
-      "Our lockout assistance focuses on safe entry and fast dispatch. We respond to drivers who need immediate help opening a locked car so they can continue their day without unnecessary damage or delay.",
-    image: imageLibrary.driverCall,
+      "Our lockout assistance focuses on safe entry and fast dispatch. We respond to drivers who need immediate help opening a locked car so they can continue without unnecessary damage or delay.",
+    image: imageLibrary.lockout,
     icon: "fa-solid fa-key",
   },
   {
     id: "emergency-towing",
-    title: "Emergency Towing",
-    short: "If the issue cannot be fixed on site, we arrange safe towing to home, a repair shop, a garage, or a dealership.",
+    title: "Towing",
+    short: "If the issue cannot be fixed on site, we tow safely to home, a shop, or a dealership.",
     detail:
       "Some breakdowns need more than roadside repair. When that happens, we tow the vehicle carefully to your preferred destination and keep the process simple from dispatch through drop-off.",
-    image: imageLibrary.heroPrimary,
+    image: imageLibrary.towing,
     icon: "fa-solid fa-truck-pickup",
   },
   {
     id: "minor-roadside-repairs",
-    title: "Minor Roadside Repairs",
-    short: "Small issues like loose terminals, minor hose problems, and basic adjustments can often be fixed on the spot.",
+    title: "Minor Repairs",
+    short: "Loose terminals, small hose issues, and basic adjustments can often be fixed on the spot.",
     detail:
       "Our mobile technicians handle the problems that strand drivers but do not always require a full shop visit. We troubleshoot quickly and complete practical roadside fixes whenever the issue can be resolved safely at your location.",
     image: imageLibrary.roadsideRepair,
@@ -217,56 +221,56 @@ export const services: ServiceItem[] = [
 
 export const trustPoints = [
   {
-    title: "We Come To You",
-    copy: "No garage visit required. Your technician is dispatched directly to your exact location.",
+    title: "We come to you",
+    copy: "Stay with the vehicle if it is safe. A technician is dispatched to your exact location.",
     icon: "fa-solid fa-location-dot",
   },
   {
-    title: "Fast Dispatch",
-    copy: "Our process is built for urgent roadside situations where speed and clarity matter most.",
+    title: "Fast response",
+    copy: "Dispatch is built for urgent roadside moments, with clear updates while help is on the way.",
     icon: "fa-solid fa-bolt",
   },
   {
-    title: "24/7 Emergency Support",
-    copy: "Breakdowns do not wait for business hours. Our assistance model is designed for day or night calls.",
+    title: "24/7 support",
+    copy: "Breakdowns do not wait for business hours. Call day or night and we will start the response.",
     icon: "fa-solid fa-clock",
   },
   {
-    title: "Trusted Technicians",
-    copy: "Experienced roadside professionals arrive ready to help with the right tools and a calm approach.",
+    title: "Certified technicians",
+    copy: "Experienced roadside professionals arrive with the right tools and a calm, practical approach.",
     icon: "fa-solid fa-user-shield",
   },
   {
-    title: "Clear Next Steps",
-    copy: "If your vehicle cannot be repaired on site, we help move it safely to the right destination.",
+    title: "Clear next steps",
+    copy: "If the vehicle cannot be repaired roadside, we explain the options and move it safely.",
     icon: "fa-solid fa-route",
   },
   {
-    title: "Driver-Focused Service",
-    copy: "Every message on this site is built around a simple promise: help reaches you where you are.",
-    icon: "fa-solid fa-handshake-angle",
+    title: "Nationwide coverage",
+    copy: "City streets, neighborhoods, and highways. Share your location and we coordinate the nearest help.",
+    icon: "fa-solid fa-map-location-dot",
   },
 ];
 
 export const processSteps = [
   {
-    title: "Call Us",
-    copy: "Reach our exclusive dispatch team. Tell us your situation in detail.",
+    title: "Call or request help",
+    copy: "Tell dispatch what happened. Stay as calm as you can — we will guide the next step.",
     icon: "fa-solid fa-phone",
   },
   {
-    title: "Share Your Location",
-    copy: "We utilize precision GPS to locate your vehicle instantly.",
-    icon: "fa-solid fa-earth-americas",
+    title: "Share your location",
+    copy: "Send a pin, address, or landmark so the technician can find you without delay.",
+    icon: "fa-solid fa-location-crosshairs",
   },
   {
-    title: "Technician Is Dispatched",
-    copy: "A luxury roadside vehicle is deployed to you with specialized equipment.",
+    title: "Technician dispatched",
+    copy: "Help is on the way. We confirm the service and keep you updated until arrival.",
     icon: "fa-solid fa-truck-pickup",
   },
   {
-    title: "Back On The Road",
-    copy: "We provide on-site solutions or secure towing to get you moving again.",
+    title: "Back on the road",
+    copy: "We fix what can be handled roadside, or tow you safely if that is the better option.",
     icon: "fa-solid fa-shield-check",
   },
 ];
@@ -283,33 +287,40 @@ export const processHighlights = [
     icon: "fa-solid fa-clock",
   },
   {
-    title: "Premium Service",
-    copy: "Luxury assistance, anywhere",
-    icon: "fa-regular fa-gem",
+    title: "Certified Techs",
+    copy: "Professionals you can trust",
+    icon: "fa-solid fa-user-shield",
   },
   {
-    title: "Expert Technicians",
-    copy: "Professionals you can trust",
-    icon: "fa-regular fa-user",
+    title: "Nationwide",
+    copy: "Help wherever you stop",
+    icon: "fa-solid fa-globe",
   },
 ];
 
+export const heroBadges = [
+  { label: "24/7", detail: "Always on call", icon: "fa-solid fa-clock" },
+  { label: "Fast Response", detail: "Help dispatched quickly", icon: "fa-solid fa-bolt" },
+  { label: "Nationwide", detail: "City, highway, neighborhood", icon: "fa-solid fa-globe" },
+  { label: "Certified Techs", detail: "Trained roadside pros", icon: "fa-solid fa-user-shield" },
+];
+
 export const stats = [
-  { value: "24/7", label: "Nationwide Coverage", icon: "fa-solid fa-globe" },
-  { value: "6", label: "Certified Technicians", icon: "fa-regular fa-user" },
-  { value: "1 Call", label: "Real-Time Tracking Available", icon: "fa-solid fa-location-arrow" },
+  { value: "24/7", label: "Dispatch", icon: "fa-solid fa-clock" },
+  { value: "30 min", label: "Typical response goal", icon: "fa-solid fa-bolt" },
+  { value: "6", label: "Core roadside services", icon: "fa-solid fa-screwdriver-wrench" },
 ];
 
 export const faqs = [
   {
     question: "How quickly can you arrive?",
     answer:
-      "Response time depends on traffic, weather, and your location, but our dispatch process is built to send help quickly and keep you updated while the technician is on the way.",
+      "Response time depends on traffic, weather, and your location. Dispatch is built to send help quickly and keep you updated while the technician is on the way. Our typical response goal is about 30 minutes in covered areas.",
   },
   {
     question: "What areas do you cover?",
     answer:
-      "We support drivers across local roads, residential areas, business districts, and nearby highways. Coverage can be adjusted as your dispatch network grows.",
+      "GripAid provides nationwide mobile roadside assistance across city streets, residential areas, business districts, and highways. Share your location and we will confirm coverage for your exact spot.",
   },
   {
     question: "Do you provide towing?",
@@ -322,24 +333,14 @@ export const faqs = [
       "Yes. Our lockout service helps drivers regain access quickly and carefully when keys are locked inside the car.",
   },
   {
-    question: "What if my vehicle cannot be repaired roadside?",
+    question: "Are you available 24/7?",
     answer:
-      "We explain the next step clearly and arrange safe towing so your vehicle reaches the most practical destination without extra confusion.",
-  },
-  {
-    question: "Do you offer puncture service?",
-    answer:
-      "Yes. If you get a puncture, we inspect the tire damage, install your spare when available, and help you move safely toward the right repair option.",
-  },
-  {
-    question: "Are your services available 24/7?",
-    answer:
-      "The Platform is written and structured for round-the-clock emergency response, which matches the needs of roadside assistance customers.",
+      "Yes. Roadside emergencies happen at any hour. Dispatch is available 24/7 for jump starts, tire help, lockouts, towing, and related calls.",
   },
   {
     question: "How do I request assistance?",
     answer:
-      "Call, submit the contact form, or use the request assistance links across the site. Share your location, vehicle issue, and any safety concerns so the right help can be dispatched.",
+      "Call the emergency line or use Request Help. Share your location, the vehicle issue, and any safety concerns so the right technician can be dispatched.",
   },
 ];
 
@@ -347,18 +348,21 @@ export const testimonials = [
   {
     name: "Amanda R.",
     role: "Late-night battery assist",
+    rating: 5,
     quote:
       "I never had to leave my car. GripAid stayed clear on the phone, sent help fast, and had me driving again without the stress of finding a shop.",
   },
   {
     name: "Jason M.",
     role: "Highway flat tire call",
+    rating: 5,
     quote:
       "The technician came directly to the shoulder where I was stranded, changed the tire safely, and got me back on schedule.",
   },
   {
     name: "Priya S.",
     role: "Puncture service request",
+    rating: 5,
     quote:
       "The whole experience felt calm and professional. I shared my location, they came to me, and I was moving again much faster than I expected.",
   },
@@ -366,34 +370,34 @@ export const testimonials = [
 
 export const coverageScenarios = [
   {
-    title: "Commuter Breakdowns",
-    copy: "Fast help for drivers stuck on the way to work, school, or an important appointment.",
+    title: "Commuter",
+    copy: "Fast help when the car will not start on the way to work, school, or an appointment.",
     image: imageLibrary.driverCall,
   },
   {
-    title: "Highway Assistance",
+    title: "Highway",
     copy: "Emergency support for vehicles stranded on shoulders, ramps, and busy roadside lanes.",
     image: imageLibrary.heroPrimary,
   },
   {
-    title: "Neighborhood Callouts",
-    copy: "Mobile service for homes, apartment complexes, and local parking areas where a car will not start.",
+    title: "Neighborhood",
+    copy: "Mobile service for homes, apartment complexes, and local parking areas.",
     image: imageLibrary.aboutTeam,
   },
   {
-    title: "Family Travel Support",
-    copy: "Reliable roadside help when travel plans are interrupted by a tire issue, battery failure, or lockout.",
-    image: imageLibrary.flatTire,
-  },
-  {
-    title: "Fleet And Work Vehicles",
-    copy: "Professional dispatch for light commercial vehicles that need quick roadside recovery and towing support.",
-    image: imageLibrary.roadsideRepair,
-  },
-  {
-    title: "After-Hours Emergencies",
-    copy: "Urgent dispatch for drivers who need a trustworthy mobile response after dark or during off-peak hours.",
+    title: "Family Travel",
+    copy: "Reliable roadside help when travel plans are interrupted by a tire, battery, or lockout.",
     image: imageLibrary.heroSecondary,
+  },
+  {
+    title: "Fleet",
+    copy: "Professional dispatch for light commercial vehicles that need quick roadside recovery.",
+    image: imageLibrary.fleetNight,
+  },
+  {
+    title: "After-Hours",
+    copy: "Urgent dispatch for drivers who need a trustworthy mobile response after dark.",
+    image: imageLibrary.brandedVan,
   },
 ];
 
@@ -425,7 +429,7 @@ export const blogArticles = [
     title: "What To Do First When Your Car Breaks Down",
     excerpt:
       "A simple roadside safety checklist for staying visible, staying calm, and getting help to your location quickly.",
-    image: imageLibrary.heroSecondary,
+    image: imageLibrary.driverCall,
     category: "Breakdown Safety",
     date: "Roadside Guide",
     readTime: "5 min read",
@@ -452,7 +456,7 @@ export const blogArticles = [
     title: "When Towing Is Smarter Than A Temporary Fix",
     excerpt:
       "Some problems look minor but should not be driven on. Here is how to recognize when safe towing is the better choice.",
-    image: imageLibrary.heroPrimary,
+    image: imageLibrary.towing,
     category: "Emergency Towing",
     date: "Support Advice",
     readTime: "6 min read",
@@ -468,8 +472,17 @@ export const serviceChecklist = [
 ];
 
 export const companyPromises = [
-  "Mobile roadside support instead of a shop-only experience",
-  "Professional dispatch communication from the first call",
-  "Clear service recommendations with no unnecessary confusion",
-  "A premium, trustworthy presentation built for urgent decisions",
+  "Mobile roadside support that comes to the vehicle",
+  "Clear dispatch communication from the first call",
+  "Honest recommendations with no unnecessary confusion",
+  "A calm, professional response built for urgent decisions",
+];
+
+export const coverageAreas = [
+  "City streets",
+  "Residential neighborhoods",
+  "Interstate highways",
+  "Airports and travel corridors",
+  "Workplaces and fleets",
+  "After-hours callouts",
 ];

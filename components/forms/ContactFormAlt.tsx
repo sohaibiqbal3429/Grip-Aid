@@ -2,6 +2,7 @@
 
 import { FormEvent, useState } from "react";
 
+import { supportPhoneDisplay, supportPhoneHref } from "@/lib/roadside-content";
 import type {
   ContactApiRequestBody,
   ContactField,
@@ -20,8 +21,8 @@ const FIELD_LABELS: Record<ContactField, string> = {
   name: "Name",
   email: "Email",
   phone: "Phone",
-  subject: "Subject",
-  message: "Message",
+  subject: "Service needed",
+  message: "Location and details",
 };
 
 function formatFieldErrors(fieldErrors: ContactFieldErrors = {}) {
@@ -70,14 +71,16 @@ export default function ContactFormAlt() {
       setSubmitState("error");
       setFieldErrors(nextFieldErrors);
       setStatusMessage(
-        formatFieldErrors(nextFieldErrors) || result?.error || "We could not send your message. Please try again.",
+        formatFieldErrors(nextFieldErrors) ||
+          result?.error ||
+          `We could not send your request. Call ${supportPhoneDisplay} for immediate help.`,
       );
       return;
     }
 
     form.reset();
     setSubmitState("success");
-    setStatusMessage("Your message has been sent. We will contact you shortly.");
+    setStatusMessage("Help is on the way. Dispatch received your request and will confirm shortly.");
   }
 
   function renderFieldErrors(field: ContactField) {
@@ -88,75 +91,98 @@ export default function ContactFormAlt() {
     }
 
     return (
-      <p className="text-danger" id={`contact-alt-${field}-error`}>
+      <p className="form-error" id={`contact-alt-${field}-error`}>
         {messages.join(" ")}
       </p>
     );
   }
 
   return (
-    <form onSubmit={handleSubmit} className="te-comment-form" noValidate>
-      <div className="row gx-4">
-        <div className="col-xl-6">
+    <form onSubmit={handleSubmit} className="gripaid-form" noValidate>
+      <div className="gripaid-form__grid">
+        <label>
+          Name
           <input
             name="name"
             type="text"
-            placeholder="Your Name"
+            placeholder="Your name"
             autoComplete="name"
             aria-describedby={fieldErrors.name?.length ? "contact-alt-name-error" : undefined}
           />
           {renderFieldErrors("name")}
-        </div>
-        <div className="col-xl-6">
-          <input
-            name="email"
-            type="email"
-            placeholder="Your Email*"
-            autoComplete="email"
-            aria-describedby={fieldErrors.email?.length ? "contact-alt-email-error" : undefined}
-          />
-          {renderFieldErrors("email")}
-        </div>
-        <div className="col-xl-6">
+        </label>
+        <label>
+          Phone
           <input
             name="phone"
             type="tel"
-            placeholder="Your Phone"
+            placeholder="Best number to reach you"
             autoComplete="tel"
             aria-describedby={fieldErrors.phone?.length ? "contact-alt-phone-error" : undefined}
           />
           {renderFieldErrors("phone")}
-        </div>
-        <div className="col-xl-6">
+        </label>
+        <label>
+          Email
           <input
+            name="email"
+            type="email"
+            placeholder="you@email.com"
+            autoComplete="email"
+            required
+            aria-describedby={fieldErrors.email?.length ? "contact-alt-email-error" : undefined}
+          />
+          {renderFieldErrors("email")}
+        </label>
+        <label>
+          Service needed
+          <select
             name="subject"
-            type="text"
-            placeholder="Service Needed"
+            defaultValue=""
             aria-describedby={fieldErrors.subject?.length ? "contact-alt-subject-error" : undefined}
-          />
+          >
+            <option value="" disabled>
+              Select a service
+            </option>
+            <option>Flat tire</option>
+            <option>Jump start</option>
+            <option>Puncture</option>
+            <option>Lockout</option>
+            <option>Towing</option>
+            <option>Minor repair</option>
+            <option>Not sure yet</option>
+          </select>
           {renderFieldErrors("subject")}
-        </div>
-        <div className="col-xl-12">
-          <textarea
-            name="message"
-            cols={20}
-            rows={3}
-            placeholder="Tell us your location and what happened"
-            aria-describedby={fieldErrors.message?.length ? "contact-alt-message-error" : undefined}
-          />
-          {renderFieldErrors("message")}
-        </div>
-        {statusMessage ? (
-          <div className="col-12" role="status" aria-live="polite">
-            <p className={submitState === "error" ? "text-danger" : "text-success"}>{statusMessage}</p>
-          </div>
-        ) : null}
-        <div className="col-12">
-          <button className="te-theme-btn style-2" type="submit" disabled={submitState === "submitting"}>
-            {submitState === "submitting" ? "SENDING..." : "REQUEST HELP"}
-          </button>
-        </div>
+        </label>
       </div>
+      <label>
+        Location and what happened
+        <textarea
+          name="message"
+          rows={4}
+          placeholder="Share your location, landmarks, and the vehicle issue"
+          required
+          aria-describedby={fieldErrors.message?.length ? "contact-alt-message-error" : undefined}
+        />
+        {renderFieldErrors("message")}
+      </label>
+      {statusMessage ? (
+        <div
+          className={submitState === "error" ? "form-error" : "form-success"}
+          role={submitState === "error" ? "alert" : "status"}
+          aria-live="polite"
+        >
+          <p>{statusMessage}</p>
+          {submitState === "error" ? (
+            <p>
+              <a href={supportPhoneHref}>Call {supportPhoneDisplay}</a>
+            </p>
+          ) : null}
+        </div>
+      ) : null}
+      <button className="gripaid-btn gripaid-btn--solid" type="submit" disabled={submitState === "submitting"}>
+        {submitState === "submitting" ? "Sending request..." : "Request help"}
+      </button>
     </form>
   );
 }
